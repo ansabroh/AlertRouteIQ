@@ -1,0 +1,52 @@
+{
+  "service": "checkout",
+  "metric": "http_error_bps",
+  "unit": "basis_points",
+  "config_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "operator": "0x1111111111111111111111111111111111111111",
+  "attestor": "0x1111111111111111111111111111111111111111",
+  "reviewer": "0x1111111111111111111111111111111111111111",
+  "separate_duties": false,
+  "max_gap_seconds": 10,
+  "semantic_rules": "Only delivered paging messages count. A response must be a human acknowledgement by an on-call responder. Escalation targets are the checkout on-call team and incident commander. Source records must refer to this checkout incident and the locked configuration.",
+  "severities": [
+    {
+      "id": "SEV2",
+      "threshold": 500,
+      "detect_seconds": 5,
+      "notify_seconds": 5,
+      "ack_seconds": 45,
+      "routes": [
+        {
+          "after_seconds": 0,
+          "recipient": "checkout_oncall",
+          "channel": "pager"
+        },
+        {
+          "after_seconds": 20,
+          "recipient": "incident_commander",
+          "channel": "sms"
+        }
+      ]
+    },
+    {
+      "id": "SEV1",
+      "threshold": 1000,
+      "detect_seconds": 3,
+      "notify_seconds": 4,
+      "ack_seconds": 30,
+      "routes": [
+        {
+          "after_seconds": 0,
+          "recipient": "checkout_oncall",
+          "channel": "pager"
+        },
+        {
+          "after_seconds": 10,
+          "recipient": "incident_commander",
+          "channel": "sms"
+        }
+      ]
+    }
+  ]
+}

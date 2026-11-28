@@ -1,0 +1,18 @@
+
+Contract: AlertRouteIQ
+
+Constructor (0 params):
+
+Methods (12):
+  - assess(case_id) [write]
+  - attest_evidence(case_id, sha256) [write]
+  - challenge(case_id, reason) [write]
+  - effective_result(case_id) [view]
+  - get_case(case_id) [view]
+  - get_event(sequence) [view]
+  - get_policy(policy_hash) [view]
+  - get_receipt(case_id, round_no) [view]
+  - get_status() [view]
+  - lock_policy(policy_json) [write]
+  - open_case(case_id, policy_hash, start, end) [write]
+  - submit_evidence(case_id, bundle_json, sha256, byte_length) [write]

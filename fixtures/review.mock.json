@@ -1,0 +1,18 @@
+{
+  "detection": {
+    "status": "SUPPORTED",
+    "quote": "The checkout monitoring log detected http_error_bps=600 basis_points as SEV2 two seconds after the first crossing; configuration aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa was loaded. Samples cover the complete locked observation window."
+  },
+  "routing": {
+    "status": "SUPPORTED",
+    "quote": "Paging delivery receipt page-1 confirms delivery to checkout_oncall via pager at trigger+3 seconds for this checkout SEV2 incident. The SMS delivery receipt sms-2 confirms delivery to incident_commander via sms at trigger+22 seconds."
+  },
+  "response": {
+    "status": "SUPPORTED",
+    "quote": "The human on-call incident commander acknowledged sms-2 at trigger+25 seconds. This was an explicit human acknowledgement of this checkout SEV2 incident, not an automated receipt."
+  },
+  "escalation": {
+    "status": "SUPPORTED",
+    "quote": "No human response existed at trigger+20 seconds. The checkout SEV2 incident was escalated to the designated incident commander via SMS at trigger+22 seconds, following delivery to the checkout on-call pager at trigger+3 seconds."
+  }
+}

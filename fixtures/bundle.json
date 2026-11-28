@@ -1,0 +1,76 @@
+{
+  "case_id": "checkout-1",
+  "service": "checkout",
+  "metric": "http_error_bps",
+  "unit": "basis_points",
+  "config_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "complete": true,
+  "source": "SYNTHETIC TEST FIXTURE: source attestor confirms exact submitted bytes only; no production provider authentication.",
+  "samples": [
+    {
+      "at": 1795600000,
+      "value": 600
+    },
+    {
+      "at": 1795600010,
+      "value": 600
+    },
+    {
+      "at": 1795600020,
+      "value": 600
+    },
+    {
+      "at": 1795600030,
+      "value": 600
+    },
+    {
+      "at": 1795600040,
+      "value": 600
+    },
+    {
+      "at": 1795600050,
+      "value": 600
+    },
+    {
+      "at": 1795600060,
+      "value": 600
+    }
+  ],
+  "alert": {
+    "at": 1795600002,
+    "severity": "SEV2",
+    "record": "checkout SEV2 http_error_bps=600 basis_points; monitor loaded config aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "notifications": [
+    {
+      "id": "page-1",
+      "at": 1795600003,
+      "step": 0,
+      "recipient": "checkout_oncall",
+      "channel": "pager",
+      "delivered": true,
+      "record": "checkout SEV2 paging provider delivery receipt confirms checkout_oncall pager delivered."
+    },
+    {
+      "id": "sms-2",
+      "at": 1795600022,
+      "step": 1,
+      "recipient": "incident_commander",
+      "channel": "sms",
+      "delivered": true,
+      "record": "checkout SEV2 escalated after no response; delivery receipt confirms incident_commander SMS delivered."
+    }
+  ],
+  "ack": {
+    "at": 1795600025,
+    "recipient": "incident_commander",
+    "notification_id": "sms-2",
+    "record": "Human on-call incident commander explicitly acknowledged notification sms-2 for checkout SEV2."
+  },
+  "narratives": {
+    "detection": "The checkout monitoring log detected http_error_bps=600 basis_points as SEV2 two seconds after the first crossing; configuration aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa was loaded. Samples cover the complete locked observation window.",
+    "routing": "Paging delivery receipt page-1 confirms delivery to checkout_oncall via pager at trigger+3 seconds for this checkout SEV2 incident. The SMS delivery receipt sms-2 confirms delivery to incident_commander via sms at trigger+22 seconds.",
+    "response": "The human on-call incident commander acknowledged sms-2 at trigger+25 seconds. This was an explicit human acknowledgement of this checkout SEV2 incident, not an automated receipt.",
+    "escalation": "No human response existed at trigger+20 seconds. The checkout SEV2 incident was escalated to the designated incident commander via SMS at trigger+22 seconds, following delivery to the checkout on-call pager at trigger+3 seconds."
+  }
+}

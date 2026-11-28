@@ -1,0 +1,52 @@
+[
+  {
+    "method": "lock_policy",
+    "args": [
+      "{\"attestor\":\"0x1111111111111111111111111111111111111111\",\"config_commit\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"max_gap_seconds\":10,\"metric\":\"http_error_bps\",\"operator\":\"0x1111111111111111111111111111111111111111\",\"reviewer\":\"0x1111111111111111111111111111111111111111\",\"semantic_rules\":\"Only delivered paging messages count. A response must be a human acknowledgement by an on-call responder. Escalation targets are the checkout on-call team and incident commander. Source records must refer to this checkout incident and the locked configuration.\",\"separate_duties\":false,\"service\":\"checkout\",\"severities\":[{\"ack_seconds\":45,\"detect_seconds\":5,\"id\":\"SEV2\",\"notify_seconds\":5,\"routes\":[{\"after_seconds\":0,\"channel\":\"pager\",\"recipient\":\"checkout_oncall\"},{\"after_seconds\":20,\"channel\":\"sms\",\"recipient\":\"incident_commander\"}],\"threshold\":500},{\"ack_seconds\":30,\"detect_seconds\":3,\"id\":\"SEV1\",\"notify_seconds\":4,\"routes\":[{\"after_seconds\":0,\"channel\":\"pager\",\"recipient\":\"checkout_oncall\"},{\"after_seconds\":10,\"channel\":\"sms\",\"recipient\":\"incident_commander\"}],\"threshold\":1000}],\"unit\":\"basis_points\"}"
+    ]
+  },
+  {
+    "method": "open_case",
+    "args": [
+      "checkout-1",
+      "fa7806de0c4739b4b6ccfa16035d18522b8c2a4910cc18d14c983d648cdfe8e1",
+      1795600000,
+      1795600060
+    ]
+  },
+  {
+    "method": "submit_evidence",
+    "args": [
+      "checkout-1",
+      "{\n  \"case_id\": \"checkout-1\",\n  \"service\": \"checkout\",\n  \"metric\": \"http_error_bps\",\n  \"unit\": \"basis_points\",\n  \"config_commit\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n  \"complete\": true,\n  \"source\": \"SYNTHETIC TEST FIXTURE: source attestor confirms exact submitted bytes only; no production provider authentication.\",\n  \"samples\": [\n    {\n      \"at\": 1795600000,\n      \"value\": 600\n    },\n    {\n      \"at\": 1795600010,\n      \"value\": 600\n    },\n    {\n      \"at\": 1795600020,\n      \"value\": 600\n    },\n    {\n      \"at\": 1795600030,\n      \"value\": 600\n    },\n    {\n      \"at\": 1795600040,\n      \"value\": 600\n    },\n    {\n      \"at\": 1795600050,\n      \"value\": 600\n    },\n    {\n      \"at\": 1795600060,\n      \"value\": 600\n    }\n  ],\n  \"alert\": {\n    \"at\": 1795600002,\n    \"severity\": \"SEV2\",\n    \"record\": \"checkout SEV2 http_error_bps=600 basis_points; monitor loaded config aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\n  },\n  \"notifications\": [\n    {\n      \"id\": \"page-1\",\n      \"at\": 1795600003,\n      \"step\": 0,\n      \"recipient\": \"checkout_oncall\",\n      \"channel\": \"pager\",\n      \"delivered\": true,\n      \"record\": \"checkout SEV2 paging provider delivery receipt confirms checkout_oncall pager delivered.\"\n    },\n    {\n      \"id\": \"sms-2\",\n      \"at\": 1795600022,\n      \"step\": 1,\n      \"recipient\": \"incident_commander\",\n      \"channel\": \"sms\",\n      \"delivered\": true,\n      \"record\": \"checkout SEV2 escalated after no response; delivery receipt confirms incident_commander SMS delivered.\"\n    }\n  ],\n  \"ack\": {\n    \"at\": 1795600025,\n    \"recipient\": \"incident_commander\",\n    \"notification_id\": \"sms-2\",\n    \"record\": \"Human on-call incident commander explicitly acknowledged notification sms-2 for checkout SEV2.\"\n  },\n  \"narratives\": {\n    \"detection\": \"The checkout monitoring log detected http_error_bps=600 basis_points as SEV2 two seconds after the first crossing; configuration aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa was loaded. Samples cover the complete locked observation window.\",\n    \"routing\": \"Paging delivery receipt page-1 confirms delivery to checkout_oncall via pager at trigger+3 seconds for this checkout SEV2 incident. The SMS delivery receipt sms-2 confirms delivery to incident_commander via sms at trigger+22 seconds.\",\n    \"response\": \"The human on-call incident commander acknowledged sms-2 at trigger+25 seconds. This was an explicit human acknowledgement of this checkout SEV2 incident, not an automated receipt.\",\n    \"escalation\": \"No human response existed at trigger+20 seconds. The checkout SEV2 incident was escalated to the designated incident commander via SMS at trigger+22 seconds, following delivery to the checkout on-call pager at trigger+3 seconds.\"\n  }\n}\n",
+      "772f94c7792bbc1dba216c52f44ad588eb5fd19d95e867b0d62f8a454324c17e",
+      2708
+    ]
+  },
+  {
+    "method": "attest_evidence",
+    "args": [
+      "checkout-1",
+      "772f94c7792bbc1dba216c52f44ad588eb5fd19d95e867b0d62f8a454324c17e"
+    ]
+  },
+  {
+    "method": "assess",
+    "args": [
+      "checkout-1"
+    ]
+  },
+  {
+    "method": "challenge",
+    "args": [
+      "checkout-1",
+      "Recheck delivery evidence, human acknowledgement and escalation ownership."
+    ]
+  },
+  {
+    "method": "assess",
+    "args": [
+      "checkout-1"
+    ]
+  }
+]

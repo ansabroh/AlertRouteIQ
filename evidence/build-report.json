@@ -1,0 +1,13 @@
+{
+  "project": "AlertRouteIQ",
+  "date": "2026-11-28",
+  "source_sha256": "e16ae81ed812c25f23aa7cb53cba993dd8024e9f1d56084a8fa11dd218049267",
+  "source_bytes": 20990,
+  "local_tests": 54,
+  "lint": "passed",
+  "sdk_validation": "passed",
+  "public_methods": 12,
+  "live_deployment": "not_submitted_auto_review_blocked",
+  "live_consensus_tested": false,
+  "fixtures": "synthetic"
+}
